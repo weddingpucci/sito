@@ -1,0 +1,59 @@
+/* RSVP section on the home page. Logic: rsvp.js, destination of the answers: rsvp-config.js */
+.rsvp-form { max-width: 560px; margin: 0 auto; text-align: left; background: #fff; border: 1.5px solid #B4CEE6; border-radius: 18px; padding: 1.6rem 1.6rem 1.3rem; box-shadow: 6px 6px 0 #E3EAEE; }
+.rsvp-form label, .rsvp-form legend { display: block; font-family: "Quicksand", sans-serif; text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; color: #044566; margin: 0 0 .35rem; float: none; width: auto; }
+.rsvp-form .rsvp-row { margin: 0 0 1.15rem; border: 0; padding: 0; min-width: 0; }
+.rsvp-form input[type="text"], .rsvp-form input[type="number"], .rsvp-form textarea {
+  width: 100%; font: inherit; font-size: 1rem; color: #044566; background: #FDFBF3;
+  border: 1.5px solid #B4CEE6; border-radius: 10px; padding: .5rem .7rem; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.rsvp-form input[type="number"] { width: 6rem; }
+.rsvp-form textarea { min-height: 4.2rem; resize: vertical; }
+.rsvp-form input:focus, .rsvp-form textarea:focus { border-color: #1C6BB0; box-shadow: 0 0 0 3px rgba(28, 107, 176, .15); }
+.rsvp-choice { display: flex; gap: .7rem; flex-wrap: wrap; }
+.rsvp-choice label { margin: 0; flex: 1 1 200px; cursor: pointer; }
+.rsvp-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.rsvp-choice span {
+  display: block; text-align: center; border: 1.5px solid #1C6BB0; border-radius: 999px; padding: .55rem .8rem;
+  color: #1C6BB0; letter-spacing: .12em; font-size: .85rem; transition: background .2s, color .2s;
+}
+.rsvp-choice input:checked + span { background: #1C6BB0; color: #FDFBF3; }
+.rsvp-choice input:focus-visible + span { box-shadow: 0 0 0 3px rgba(28, 107, 176, .25); }
+.rsvp-choice .rsvp-no input:checked + span { background: #044566; border-color: #044566; }
+.rsvp-if-yes[hidden], .rsvp-name-row[hidden], .rsvp-partner[hidden] { display: none; }
+.rsvp-who { display: none; }
+/* couple: two equal columns, the name centered above its own yes / no */
+.rsvp-two fieldset.rsvp-row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; }
+.rsvp-two fieldset.rsvp-row > legend { grid-column: 1 / -1; width: 100%; }
+.rsvp-two .rsvp-person { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; }
+.rsvp-two .rsvp-who { display: block; text-align: center; font-family: "La Belle Aurore", cursive; font-size: 1.6rem; color: #044566; line-height: 1.1; }
+.rsvp-two .rsvp-person .rsvp-choice { gap: .5rem; flex-wrap: nowrap; }
+.rsvp-two .rsvp-choice label { flex: 1 1 0; min-width: 0; }
+.rsvp-two .rsvp-choice span { padding: .5rem .4rem; }
+/* children: "Ci sarà anche Leo?" with a small yes / no right next to it, centered */
+.rsvp-kids[hidden] { display: none; }
+.rsvp-kid { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.rsvp-kid-q { font-family: "La Belle Aurore", cursive; font-size: 1.5rem; color: #044566; line-height: 1.2; }
+.rsvp-kid .rsvp-choice { flex: 0 0 auto; gap: .5rem; flex-wrap: nowrap; }
+.rsvp-form .rsvp-kid .rsvp-choice label { flex: 0 0 5.5rem; }
+.rsvp-kid .rsvp-choice span { padding: .45rem .4rem; }
+@media (max-width: 420px) { .rsvp-two fieldset.rsvp-row { column-gap: .8rem; } .rsvp-two .rsvp-choice span { letter-spacing: .06em; } }
+.rsvp-form legend.rsvp-ask { font-family: "La Belle Aurore", cursive; text-transform: none; letter-spacing: 0; font-size: 1.9rem; color: #1C6BB0; line-height: 1.25; margin-bottom: .7rem; text-align: center; }
+.rsvp-hint { font-size: .85rem; font-style: italic; opacity: .8; margin: .3rem 0 0; }
+.rsvp-actions { text-align: center; margin-top: .4rem; }
+.rsvp-actions button { background: #1C6BB0; color: #FDFBF3; border-color: #1C6BB0; cursor: pointer; font-size: 1rem; padding: .5rem 1.8rem; }
+.rsvp-actions button:hover { background: #044566; border-color: #044566; color: #FDFBF3; }
+.rsvp-actions button[disabled] { opacity: .6; cursor: wait; }
+.rsvp-error { color: #D9584E; font-size: .9rem; text-align: center; margin: .6rem 0 0; min-height: 1.2em; }
+.rsvp-deadline { font-family: "Quicksand", sans-serif; text-transform: uppercase; letter-spacing: .18em; font-size: .85rem; color: #1C6BB0; margin: -.6rem 0 1.4rem; }
+.rsvp-deadline:empty { display: none; }
+.rsvp-done { max-width: 560px; margin: 0 auto; }
+.rsvp-done[hidden], .rsvp-form[hidden] { display: none; }
+.rsvp-done .rsvp-thanks { font-family: "La Belle Aurore", cursive; text-transform: none; font-size: 2.4rem; color: #1C6BB0; line-height: 1.2; margin: 0 0 .6rem; }
+.rsvp-done p { margin: 0 0 1rem; }
+.rsvp-done .rsvp-summary { font-size: .95rem; opacity: .85; }
+.rsvp-done a { font-family: "Quicksand", sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; }
+@media (max-width: 520px) { .rsvp-form { padding: 1.2rem 1rem 1rem; } }
+@media (max-width: 420px) { .rsvp-actions button { white-space: nowrap; padding: .5rem 1.2rem; letter-spacing: .1em; } }
+.rsvp-done .rsvp-cal[hidden] { display: none; }
+.rsvp-done .rsvp-cal { margin: .4rem 0 1.4rem; }
+.rsvp-done .rsvp-cal a { font-size: .85rem; }

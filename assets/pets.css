@@ -1,0 +1,46 @@
+/* Jad paints, Lola balances a glass: the two little animations on the wedding page.
+   Each dog is Elena's drawing split into layers by tools/pets.py (same canvas size for every layer),
+   and only the head (and the glass) turn, around the points given here in % of the picture. */
+.pet { position: relative; display: block; margin: 0 auto; line-height: 0; }
+.pet img { display: block; width: 100%; height: auto; margin: 0; max-width: none; }
+.pet .pet-head { position: absolute; inset: 0; will-change: transform; }
+.pet .pet-head img { position: absolute; inset: 0; }
+
+/* Jad: the head nods on the neck, so the brush goes up and down the canvas */
+.pet--jad .pet-head { transform-origin: 43.01% 39.94%; animation: jadPaint 3.4s ease-in-out infinite; }
+@keyframes jadPaint {
+  0%, 100% { transform: rotate(0deg); }
+  14% { transform: rotate(-4.2deg); }
+  30% { transform: rotate(2.6deg); }
+  46% { transform: rotate(-3.4deg); }
+  62% { transform: rotate(2.2deg); }
+  76% { transform: rotate(-1.6deg); }
+  88% { transform: rotate(.6deg); }
+}
+
+/* Lola: the head tilts a little, and the glass leans the other way to stay (almost) level */
+.pet--lola .pet-head { transform-origin: 57.73% 52.08%; animation: lolaTilt 4.6s ease-in-out infinite; }
+.pet--lola .pet-glass { transform-origin: 82.91% 26%; animation: lolaGlass 4.6s ease-in-out infinite; }
+@keyframes lolaTilt {
+  0%, 100% { transform: rotate(0deg); }
+  22% { transform: rotate(-5deg); }
+  50% { transform: rotate(.5deg); }
+  74% { transform: rotate(4deg); }
+}
+@keyframes lolaGlass {
+  0%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(-2deg); }
+  26% { transform: rotate(6.5deg); }
+  40% { transform: rotate(1.5deg); }
+  54% { transform: rotate(-2.5deg); }
+  62% { transform: rotate(2deg); }
+  78% { transform: rotate(-6deg); }
+  90% { transform: rotate(-1deg); }
+}
+@media (prefers-reduced-motion: reduce) { .pet .pet-head, .pet .pet-glass { animation: none; } }
+
+/* Wedding page: Lola is mirrored so she faces the other way (Alessandro, 2026-12-18) */
+.evening .pet--lola { transform: scaleX(-1); }
+
+/* wedding page: only Jad and Lola, no running couple and dogs at the bottom (2026-12-18) */
+.page-wedding .runners { display: none !important; }
