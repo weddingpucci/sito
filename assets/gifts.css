@@ -1,0 +1,15 @@
+/* Gift details at the end of the honeymoon page (viaggio.qmd / en-honeymoon.qmd): two lines and a plain dotted list */
+#regalo { padding-top: 3.5rem; }
+.gift-lead { margin-bottom: 1.4rem; }
+.gift-list {
+  display: inline-block; text-align: left; margin: 0 auto; padding-left: 1.2rem;
+  font-size: .95rem; line-height: 1.7; color: #044566;
+}
+.gift-list li { margin: .25rem 0; }
+.gift-list li::marker { color: #B4CEE6; }
+.gift-list b {
+  font-family: "Quicksand", sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; margin-right: .35rem;
+}
+.gift-iban { white-space: nowrap; }
+@media (max-width: 480px) { .gift-iban { font-size: .84rem; } }
+@media (max-width: 350px) { .gift-iban { white-space: normal; } }

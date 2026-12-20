@@ -95,7 +95,7 @@
 .hm-stats b { display: block; font-family: "Quicksand", sans-serif; text-transform: uppercase; font-weight: 400; font-size: 1.7rem; color: #1C6BB0; line-height: 1; }
 .hm-stats span { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #044566; }
 
-.hm-dots, .hm-skip, .hm-enroute { display: none; }
+.hm-bar, .hm-enroute { display: none; }
 
 /* =====================================================================
    Scroll-driven mode (class added by viaggio.js)
@@ -133,19 +133,34 @@
 .hm-on .hm-enroute i { display: block; width: 60%; margin: .8rem auto 0; border-top: 2px dashed #B4CEE6; }
 
 .hm-on .hm-photos-1 .hm-photo img { aspect-ratio: 3 / 2; max-height: 32svh; }
-.hm-on .hm-dots { display: flex; gap: 7px; position: absolute; left: 50%; bottom: .7rem; transform: translateX(-50%); }
+/* bottom bar: dots (left), "keep scrolling" (centre), button to the end (right) */
+.hm-on .hm-bar {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .8rem;
+  position: absolute; left: max(1.5rem, calc(50vw - 680px)); right: max(1.5rem, calc(50vw - 680px)); bottom: .7rem;
+}
+.hm-dots { display: flex; gap: 7px; justify-self: start; }
 .hm-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #1C6BB0; background: #FDFBF3; transition: background .3s, transform .3s; }
 .hm-dots i.is-done { background: #1C6BB0; }
 .hm-dots i.is-now { background: #F2756B; border-color: #044566; transform: scale(1.35); }
-.hm-on .hm-skip {
-  display: block; position: absolute; right: max(1.5rem, calc(50vw - 680px)); bottom: .45rem;
-  font-family: "Quicksand", sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: #1C6BB0; text-decoration: none; opacity: .75;
+.hm-bar .hm-s { display: none; }
+.hm-more {
+  font-family: "Quicksand", sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: .85rem; color: #1C6BB0; white-space: nowrap;
+  opacity: 0; transition: opacity .25s ease;
 }
-.hm-on .hm-skip:hover { opacity: 1; text-decoration: underline; }
+.hm-idle .hm-more { opacity: 1; transition: opacity .5s ease .5s; }
+.hm-more-arrow { display: inline-block; font-size: 1.15em; animation: hmBob 1.3s ease-in-out infinite; }
+.hm-skip {
+  justify-self: end; white-space: nowrap;
+  font-family: "Quicksand", sans-serif; text-transform: uppercase; letter-spacing: .14em; font-size: .82rem; font-weight: 600;
+  color: #FDFBF3; background: #1C6BB0; border: 1.5px solid #1C6BB0; border-radius: 999px; padding: .32rem 1rem; text-decoration: none;
+  box-shadow: 0 3px 8px -4px rgba(4, 69, 102, .6); transition: background .2s, color .2s;
+}
+.hm-skip:hover { background: #FDFBF3; color: #1C6BB0; }
+.hm-on .hm-stage { padding-bottom: 3.2rem; }
 
 /* ---------- phones and narrow windows: map on top, card below ---------- */
 @media (max-width: 860px) {
-  .hm-on .hm-stage { display: flex; flex-direction: column; align-items: stretch; gap: .8rem; padding: 1rem .7rem 1.9rem; }
+  .hm-on .hm-stage { display: flex; flex-direction: column; align-items: stretch; gap: .8rem; padding: 1rem .7rem 3rem; }
   .hm-on .hm-box { width: 100%; flex: 0 0 32svh; }
   .hm-on .hm-clip { aspect-ratio: auto; height: 100%; border-width: 4px; outline-offset: 3px; }
   .hm-on .hm-panel { flex: 1 1 auto; height: auto; max-width: none; min-height: 0; }
@@ -164,9 +179,13 @@
   .hm-on .hm-photos-2 .hm-photo img { aspect-ratio: 3 / 2; }
   .hm-on .hm-photo .placard { display: none; }
   .hm-on .hm-next { display: none; }
-  .hm-on .hm-skip { right: .8rem; bottom: .35rem; }
-  .hm-on .hm-dots { left: .8rem; transform: none; bottom: .55rem; gap: 5px; }
-  .hm-dots i { width: 7px; height: 7px; }
+  .hm-on .hm-bar { left: .7rem; right: .7rem; bottom: .55rem; gap: .4rem; }
+  .hm-dots { gap: 4px; }
+  .hm-dots i { width: 6px; height: 6px; }
+  .hm-bar .hm-l { display: none; }
+  .hm-bar .hm-s { display: inline; }
+  .hm-more { font-size: .8rem; letter-spacing: .12em; }
+  .hm-skip { font-size: .78rem; padding: .3rem .8rem; }
   .hm-pass { margin-bottom: .6rem; }
   .hm-pass-route { font-size: 1.6rem; }
   .hm-pass-note { display: none; }
@@ -179,7 +198,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hm-hint-arrow { animation: none; }
+  .hm-hint-arrow, .hm-more-arrow { animation: none; }
 }
 @media print { .hm-plane { display: none !important; } }
 

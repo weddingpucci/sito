@@ -94,6 +94,8 @@
       const first = g.name.split(" ")[0];
       hello.textContent = (page === "it" ? "Ciao " : "Hi ") + first + "!";
     }
+    // see the entry question again (set here, not left to the link: Quarto rewrites links to index.html)
+    document.querySelectorAll("[data-again]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); location.href = "index.html?q"; }));
     // logout / change guest
     document.querySelectorAll("[data-reset]").forEach(a => a.addEventListener("click", e => {
       e.preventDefault(); const g2 = load(); delete g2.name; delete g2.answer; delete g2.done; save(g2); location.href = "index.html";
@@ -109,8 +111,8 @@
     let lang = g.lang || "it";
 
     const T = {
-      it: { name: "Come ti chiami?", namePh: "Nome e cognome", next: "Avanti", q: "Una domanda per voi", ansPh: "La vostra risposta…", answerBtn: "Rispondi", enter: "Entra", skip: "Rispondo dopo", hi: "Ciao", err: "Scrivete nome e cognome.", wrong: "Quasi! La risposta giusta era:", thanks: "Grazie! Ce lo racconterete al matrimonio.", who: "Sei tu?", whoNone: "No, riscrivo il nome", notFound: "Non ti troviamo nella lista: controlla come hai scritto nome e cognome.", anyway: "Entra comunque" },
-      en: { name: "What's your name?", namePh: "First and last name", next: "Next", q: "A question for you", ansPh: "Your answer…", answerBtn: "Answer", enter: "Come in", skip: "I'll answer later", hi: "Hi", err: "Please write your first and last name.", wrong: "So close! The right answer was:", thanks: "Thank you! Tell us more at the wedding.", who: "Is this you?", whoNone: "No, let me type it again", notFound: "We can't find you on the list: please check how you wrote your name.", anyway: "Come in anyway" }
+      it: { name: "Come ti chiami?", namePh: "Nome e cognome", next: "Avanti", q: "Una domanda per voi", ansPh: "La vostra risposta…", answerBtn: "Rispondi", enter: "Entra", skip: "Rispondo dopo", hi: "Ciao", err: "Scrivete nome e cognome.", wrong: "Quasi! La risposta giusta era:", thanks: "Grazie! Ce lo racconterete al matrimonio.", who: "Sei tu?", whoNone: "No, riscrivo il nome", notFound: "Non ti troviamo nella lista: controlla come hai scritto nome e cognome.", anyway: "Entra comunque", back: "Torna al sito" },
+      en: { name: "What's your name?", namePh: "First and last name", next: "Next", q: "A question for you", ansPh: "Your answer…", answerBtn: "Answer", enter: "Come in", skip: "I'll answer later", hi: "Hi", err: "Please write your first and last name.", wrong: "So close! The right answer was:", thanks: "Thank you! Tell us more at the wedding.", who: "Is this you?", whoNone: "No, let me type it again", notFound: "We can't find you on the list: please check how you wrote your name.", anyway: "Come in anyway", back: "Back to the site" }
     };
 
     function applyLang() {
@@ -212,8 +214,12 @@
     document.getElementById("skip").addEventListener("click", e => { e.preventDefault(); enter(); });
 
     applyLang();
+    // index.html?q (the "Rivedi la tua domanda" link on the home pages): a guest who is already in sees the
+    // question again and can answer it again; "Rispondo dopo" / "Entra" lead back to the site as usual
+    const again = /[?&]q\b/.test(location.search) && g.unlocked && g.name;
+    if (again) { useName(g.name, findGuest(g.name)); document.getElementById("skip").textContent = T[lang].back; }
     // returning guest: jump ahead
-    if (g.unlocked && g.done && g.lang) location.replace(g.lang + ".html");
+    else if (g.unlocked && g.done && g.lang) location.replace(g.lang + ".html");
     else if (g.unlocked) show("step-lang");
     else show("step-pw");
   }
